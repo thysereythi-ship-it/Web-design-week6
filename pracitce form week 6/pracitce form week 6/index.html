@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account Mockup</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .account-container {
+            width: 90%;
+            max-width: 600px;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); 
+            border: 1px solid #ddd;
+        }
+
+        h2 {
+            text-align: center;
+            color: #555;
+            font-weight: normal;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+        label {
+            font-size: 0.9em;
+            color: #444;
+            margin-bottom: 5px;
+        }
+        input[type="text"], 
+        input[type="email"], 
+        input[type="password"], 
+        input[type="number"], 
+        select, 
+        .file-label-wrapper {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            width: 100%;
+        }
+        textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 100px;
+            resize: vertical; 
+            grid-column: span 2;
+        }
+        .radio-group > div, 
+        .checkbox-group > div {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 5px;
+        }
+        .radio-group label, .checkbox-group label {
+            margin-bottom: 0;
+            margin-left: 3px;
+            font-weight: normal; 
+        }
+        .radio-group > label, .checkbox-group > label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .income-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .income-control input[type="range"] {
+            padding: 0;
+            height: 25px; 
+        }
+        .income-value {
+            font-weight: bold;
+            color: #008080; 
+            white-space: nowrap;
+        }
+
+        input[type="file"] {
+            display: none; 
+        }
+        .file-upload-wrapper {
+            display: flex;
+            align-items: center;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 0;
+        }
+        .file-label {
+            background-color: #eee;
+            color: #555;
+            padding: 10px 15px;
+            border-right: 1px solid #ccc;
+            cursor: pointer;
+            border-radius: 5px 0 0 5px;
+            white-space: nowrap;
+        }
+        .file-info {
+            padding-left: 10px;
+            font-size: 0.9em;
+            color: #999;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .submit-container {
+            grid-column: span 2;
+            display: flex;
+            justify-content: flex-end; 
+            padding-top: 10px;
+        }
+
+        .create-btn {
+            background-color: #008080; 
+            color: white;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .create-btn:hover {
+            background-color: #006666;
+        }
+    </style>
+</head>
+<body>
+    <div class="account-container">
+        <h2>Create Account</h2>
+        <form class="form-grid" action="#" method="post">
+            
+            <div class="input-group">
+                <label for="fname">First name *</label>
+                <input type="text" id="fname" placeholder="enter your first name" required>
+            </div>
+            <div class="input-group">
+                <label for="lname">Last name</label>
+                <input type="text" id="lname" placeholder="enter your last name">
+            </div>
+
+            <div class="input-group full-width">
+                <label for="email">Email *</label>
+                <input type="email" id="email" placeholder="enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <label for="pass">Password *</label>
+                <input type="password" id="pass" placeholder="enter your password" required>
+            </div>
+            <div class="input-group">
+                <label for="cpass">Confirm Password *</label>
+                <input type="password" id="cpass" placeholder="enter your password" required>
+            </div>
+
+            <div class="input-group radio-group">
+                <label>Gender:</label>
+                <div>
+                    <input type="radio" id="male" name="gender" value="Male"><label for="male">Male</label>
+                    <input type="radio" id="female" name="gender" value="Female"><label for="female">Female</label>
+                </div>
+            </div>
+            <div class="input-group checkbox-group">
+                <label>Hobbies</label>
+                <div>
+                    <input type="checkbox" id="music" name="hobby_music"><label for="music">Music</label>
+                    <input type="checkbox" id="sports" name="hobby_sports"><label for="sports">Sports</label>
+                    <input type="checkbox" id="travel" name="hobby_travel"><label for="travel">Travel</label>
+                    <input type="checkbox" id="movies" name="hobby_movies"><label for="movies">Movies</label>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="source">Source of Income</label>
+                <select id="source">
+                    <option disabled selected>Select an option</option>
+                    <option>Employed</option>
+                    <option>Self-Employed</option>
+                    <option>Student</option>
+                    <option>Unemployed</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Income</label>
+                <div class="income-control">
+                    <input type="range" id="income" min="0" max="100" value="20">
+                    <span class="income-value">20K</span>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label>Upload Profile Picture</label>
+                <div class="file-upload-wrapper">
+                    <label for="file-upload" class="file-label">Choose File</label>
+                    <input type="file" id="file-upload">
+                    <span class="file-info" id="file-name">No file chosen</span>
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" value="18" placeholder="18" min="18">
+            </div>
+
+            <div class="input-group full-width">
+                <label for="bio">Bio</label>
+                <textarea id="bio"></textarea>
+            </div>
+
+            <div class="submit-container">
+                <button type="submit" class="create-btn">Create</button>
+            </div>
+
+        </form>
+    </div>
+    
+    <script>
+        document.getElementById('file-upload').onchange = function() {
+            if (this.files.length > 0) {
+                document.getElementById('file-name').textContent = this.files[0].name;
+            } else {
+                document.getElementById('file-name').textContent = 'No file chosen';
+            }
+        };
+
+        const incomeSlider = document.getElementById('income');
+        const incomeValueSpan = document.querySelector('.income-value');
+        
+        incomeSlider.addEventListener('input', function() {
+            incomeValueSpan.textContent = this.value + 'K';
+        });
+    </script>
+</body>
+</html>
